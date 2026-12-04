@@ -16,40 +16,21 @@ export default function Demos() {
                     <div className="carte">
                         <h3>Un système de vote complet</h3>
                         <p className="description-a-propos">
-                            Ce projet, réalisé en groupe lors du semestre 3 du BUT Informatique, consiste en la création
-                            d'une application web complète de vote en ligne baptisée "Demos".
-                            L'objectif était de concevoir un système permettant aux utilisateurs de créer des questions,
-                            d'y répondre et de consulter les résultats, le tout sécurisé via une authentification.
-                            Nous avons mis un point d'honneur à soigner l'expérience utilisateur avec une interface
-                            claire
-                            et responsive.
+                            Projet de groupe du semestre 3 du BUT Informatique : Demos est une application web de vote en ligne. Les utilisateurs créent des questions, y répondent et consultent les résultats, après authentification.
                         </p>
                     </div>
 
                     <div className="carte">
                         <h3>Architecture MVC & PHP</h3>
                         <p className="description-a-propos">
-                            Le cœur de l'application repose sur une architecture MVC (Modèle-Vue-Contrôleur) stricte,
-                            assurant une séparation nette entre la logique métier, l'accès aux données et l'affichage.
-                            Développé en PHP sans framework, ce projet nous a permis de maîtriser les fondamentaux du
-                            développement web dynamique : routage personnalisé, gestion de sessions, et interactions
-                            avec
-                            une base de données MySQL.
-                            Le contrôleur frontal centralise toutes les requêtes, garantissant un code modulaire et
-                            maintenable.
+                            L'application suit une architecture MVC en PHP sans framework : contrôleur frontal, routage maison, sessions et base de données MySQL.
                         </p>
                     </div>
 
                     <div className="carte">
                         <h3>Gestion des utilisateurs et des questions</h3>
                         <p className="description-a-propos">
-                            L'application gère différents rôles (utilisateurs, organisateurs) et offre des
-                            fonctionnalités
-                            avancées :
-                            inscription et connexion sécurisées, création de questions avec dates de début et fin, et un
-                            système de filtre pour rechercher des votes spécifiques.
-                            La sécurité a été intégrée dès la conception pour protéger les données des utilisateurs et
-                            l'intégrité des votes.
+                            Deux rôles (utilisateur, organisateur), inscription et connexion, questions avec dates de début et de fin, et un filtre pour retrouver un vote.
                         </p>
                     </div>
 

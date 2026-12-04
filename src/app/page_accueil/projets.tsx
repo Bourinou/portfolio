@@ -9,6 +9,23 @@ export default function Projets() {
                 <h2 className="titre-section">Mes Projets</h2>
                 <div className="grille-projets">
 
+                    <Link href="projets/ndi2026">
+                        <div className="carte">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Nuit de l'Info 2026</h3>
+                            <p className="periode">3-4 Décembre 2026</p>
+                            <p className="description">Hackathon national d'une nuit : Namib 121, le cockpit de poche d'un
+                                explorateur dans le désert.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">TypeScript</span>
+                                <span className="etiquette">Three.js</span>
+                                <span className="etiquette">Hackathon</span>
+                            </div>
+                        </div>
+                    </Link>
+
                     <Link href="projets/demos">
                         <div className="carte">
                             <div className="indicateur-carte">
@@ -27,29 +44,12 @@ export default function Projets() {
                         </div>
                     </Link>
 
-                    <Link href="projets/workflow">
-                        <div className="carte">
-                            <div className="indicateur-carte">
-                                <FaExternalLinkAlt />
-                            </div>
-                            <h3>Workflow Visualizer</h3>
-                            <p className="periode">2026</p>
-                            <p className="description">Outil de visualisation 3D et d'orchestration permettant de déléguer des tâches de code à un agent IA.</p>
-                            <div className="etiquettes">
-                                <span className="etiquette">PowerShell</span>
-                                <span className="etiquette">Batchfile</span>
-                                <span className="etiquette">Node.js</span>
-                                <span className="etiquette">Agentic AI</span>
-                            </div>
-                        </div>
-                    </Link>
-
                     <Link href="projets/ndi2024">
                         <div className="carte">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>
-                            <h3>Nuit de l'Info </h3>
+                            <h3>Nuit de l'Info 2024</h3>
                             <p className="periode">5-6 Décembre 2024</p>
                             <p className="description">Hackathon national de 12h : création d’une plateforme web collaborative en
                                 équipe.</p>

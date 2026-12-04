@@ -18,43 +18,21 @@ export default function PokemonGame() {
           <div className="carte">
             <h3>Un duel stratégique</h3>
             <p className="description-a-propos">
-              Ce projet a pour but de recréer l'expérience captivante du célèbre jeu de cartes Pokémon
-              dans une version numérique interactive.
-              L'objectif était de concevoir une application ludique où deux joueurs peuvent s'affronter,
-              déployer leurs stratégies et gérer leurs ressources (énergie, cartes) pour remporter la
-              victoire.
-              Au-delà du code, c'est avant tout un travail de game design : penser l'interface pour
-              qu'elle soit intuitive, fluide et fidèle à l'esprit du jeu original.
-              L'immersion est renforcée par une interface graphique soignée utilisant JavaFX, rendant
-              chaque action (attaque, pioche) visuellement satisfaisante.
+                Une version numérique du jeu de cartes Pokémon : deux joueurs s'affrontent en gérant leurs cartes et leurs énergies. L'interface est réalisée en JavaFX.
             </p>
           </div>
 
           <div className="carte">
             <h3>Moteur de jeu & JavaFX</h3>
             <p className="description-a-propos">
-              J'ai implémenté un moteur de jeu complet à partir d'une base donnée respectant les règles
-              officielles simplifiées :
-              gestion des tours, calcul des dégâts selon les types (Eau, Feu, Plante, etc.), et conditions
-              de victoire.
-              L'interface propose une visualisation claire du plateau de jeu, avec les mains des joueurs,
-              la zone de combat, les énergies et les cartes Pokémon.
-              La gestion des événements utilisateurs a demandé une logique
-              précise pour éviter les actions illégales durant le tour adverse ou les erreurs.
+                À partir d'une base fournie, j'ai implémenté le moteur de jeu avec des règles simplifiées : tours, dégâts selon les types (Eau, Feu, Plante, etc.) et conditions de victoire. L'interface affiche le plateau, les mains, la zone de combat et les énergies, et bloque les actions illégales pendant le tour adverse.
             </p>
           </div>
 
           <div className="carte">
             <h3>Architecture & Programmation Objet</h3>
             <p className="description-a-propos">
-              Développé entièrement en Java, ce projet a été le terrain de jeu idéal pour mettre en
-              pratique les concepts avancés de la Programmation Orientée Objet (POO).
-              L'architecture repose sur une utilisation intensive de l'héritage et du polymorphisme pour
-              gérer les différents types de cartes (Pokémon, Énergie, Dresseur) et leurs spécificités.
-              La rigueur du typage fort de Java a permis de construire un système robuste, capable de
-              gérer les règles complexes d'un jeu de cartes sans effets de bord inattendus.
-              C'est une réalisation qui m'a fait progresser significativement dans la conception
-              logicielle et la compréhension des mécanismes profonds du langage.
+                Tout est développé en Java. Les types de cartes (Pokémon, Énergie, Dresseur) reposent sur l'héritage et le polymorphisme : un bon exercice de programmation orientée objet.
             </p>
           </div>
 

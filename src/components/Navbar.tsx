@@ -1,10 +1,31 @@
 'use client';
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const pathname = usePathname();
+
+  // marque le lien de la section affichée
+  useEffect(() => {
+    const majLienActif = () => {
+      let actif = '';
+      if (pathname.startsWith('/projets')) actif = 'projets';
+      else if (pathname.startsWith('/experiences')) actif = 'experience';
+      else document.querySelectorAll('section[id]').forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) actif = section.id;
+      });
+      document.querySelectorAll('.lien-nav').forEach((lien) => {
+        const cible = decodeURIComponent(lien.getAttribute('href') ?? '');
+        lien.classList.toggle('actif', actif !== '' && cible === `/#${actif}`);
+      });
+    };
+    majLienActif();
+    window.addEventListener('scroll', majLienActif, { passive: true });
+    return () => window.removeEventListener('scroll', majLienActif);
+  }, [pathname]);
 
   return (
     <>
@@ -34,17 +55,6 @@ export default function Navbar() {
             <span className="bar"></span>
             <span className="bar"></span>
             <span className="bar"></span>
-          </div>
-        </div>
-        <div className="marquee-miku" aria-hidden="true">
-          <div className="marquee-miku-piste">
-            <span>BUT Informatique à l&apos;IUT de Montpellier</span>
-            <span>&nbsp;♪&nbsp;</span>
-            <span>Stage chez Actia Railway, avril – juillet 2026</span>
-            <span>&nbsp;♪&nbsp;</span>
-            <span>Dernier projet : Workflow Visualizer</span>
-            <span>&nbsp;♪&nbsp;</span>
-            <span>CV à télécharger tout en bas</span>
           </div>
         </div>
       </nav>

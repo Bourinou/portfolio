@@ -17,42 +17,21 @@ export default function EscapeGame() {
           <div className="carte">
             <h3>Mes premiers pas</h3>
             <p className="description-a-propos">
-              Ce projet de site "Escape Game" marque le tout début de mon parcours en BUT Informatique.
-              Il s'agissait du premier véritable site que j'ai eu à réaliser, avec pour seule consigne
-              d'utiliser uniquement du HTML et du CSS.
-              L'objectif n'était pas de créer un système de jeu complexe, mais d'apprendre à structurer
-              une page web et à la styliser proprement.
-              J'ai dû faire preuve d'imagination pour simuler une ambiance d'enquête avec des moyens
-              techniques limités mais fondamentaux.
+                Mon tout premier site, au début du BUT Informatique. Seule consigne : uniquement du HTML et du CSS. Le but était d'apprendre à structurer et styliser une page, pas de créer un vrai système de jeu.
             </p>
           </div>
 
           <div className="carte">
             <h3>HTML & CSS pur</h3>
             <p className="description-a-propos">
-              Contrairement à des projets plus récents, ici, pas de JavaScript, pas de Framework, pas de
-              Base de données.
-              Tout repose sur la structure HTML5 sémantique et les feuilles de style CSS3.
-              J'ai appris à maîtriser les sélecteurs, le positionnement (flexbox), et à gérer les liens
-              entre les différentes pages pour créer une navigation fluide qui simule l'avancée dans un
-              jeu.
-              C'était l'exercice idéal pour comprendre les bases du web : comment le navigateur interprète
-              le code et comment rendre une page visuellement cohérente.
+                Pas de JavaScript, pas de framework, pas de base de données : du HTML5 sémantique, du CSS3 (sélecteurs, flexbox) et des liens entre les pages pour simuler l'avancée dans le jeu.
             </p>
           </div>
 
           <div className="carte">
             <h3>Apprentissage fondamental</h3>
             <p className="description-a-propos">
-              Ce projet, bien que simple techniquement avec le recul, a été crucial. Il m'a permis de
-              valider mes acquis de base.
-              J'ai compris l'importance de l'organisation des fichiers, de la structure du code et de la
-              rigueur nécessaire pour écrire proprement.
-              C'est sur ces fondations solides que j'ai pu ensuite construire des compétences plus
-              avancées.
-              Il reste un bon souvenir de mes débuts, prouvant qu'on peut faire quelque chose de plus ou
-              moins sympa
-              visuellement juste avec les langages standards du web.
+                Simple avec le recul, mais c'est là que j'ai pris l'habitude d'organiser mes fichiers et d'écrire du code propre. Un bon souvenir de mes débuts.
             </p>
           </div>
 

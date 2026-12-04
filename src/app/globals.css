@@ -1,24 +1,24 @@
 :root {
-  --cyan-primaire: #57CCF7;
+  --cyan-primaire: #39C5BB;
   --rose-primaire: #D35EA6;
   --fond-page: #151018;
   --fond-carte: #221A28;
   --texte-sombre: #EDE3EA;
   --texte-clair: #CDBDC8;
   --texte-estompe: #A897A3;
-  --ombre-legere: 4px 4px 0 var(--rose-primaire);
+  --ombre-legere: 4px 4px 0 var(--cyan-primaire);
   --ombre-moyenne: 5px 5px 0 var(--rose-primaire);
   --ombre-lourde: 7px 7px 0 var(--rose-primaire);
   --rayon-bordure: 8px;
   --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   scroll-padding-top: var(--hauteur-nav);
 
-  /* thème Miku, couleurs du drapeau femboy */
+  /* thème Miku */
   --rose-clair: #E4ACCD;
   --fond-bandeau: #1B1420;
   --fond-sombre: #0E0A11;
   --bordure: #3A2A3F;
-  --hauteur-nav: 5.35rem;
+  --hauteur-nav: 3.7rem;
   --police-pixel: var(--font-pixel), monospace;
   --police-vt: var(--font-vt), monospace;
 
@@ -149,27 +149,11 @@ section {
   font-size: 1.6rem;
   font-weight: 400;
   text-align: center;
-  margin-bottom: 3.2rem;
+  margin-bottom: 2.5rem;
   color: #fff;
   text-shadow: 3px 3px 0 var(--rose-primaire);
   position: relative;
   line-height: 1.6;
-}
-
-.titre-section::after {
-  content: '';
-  position: absolute;
-  bottom: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  /* le drapeau en 7 carrés pixel */
-  width: 93px;
-  height: 9px;
-  background: linear-gradient(90deg,
-      var(--rose-primaire) 0 9px, transparent 9px 14px, var(--rose-clair) 14px 23px, transparent 23px 28px,
-      #fff 28px 37px, transparent 37px 42px, var(--cyan-primaire) 42px 51px, transparent 51px 56px,
-      #fff 56px 65px, transparent 65px 70px, var(--rose-clair) 70px 79px, transparent 79px 84px,
-      var(--rose-primaire) 84px 93px);
 }
 
 /* ====== NAVIGATION ====== */
@@ -179,7 +163,7 @@ section {
   width: 100%;
   background: var(--fond-bandeau);
   backdrop-filter: blur(20px);
-  border-bottom: 2px solid var(--rose-primaire);
+  border-bottom: 2px solid var(--cyan-primaire);
   transition: var(--transition);
   white-space: nowrap;
   z-index: 50;
@@ -197,7 +181,7 @@ section {
   font-size: 1.15rem;
   font-weight: 400;
   color: #fff;
-  text-shadow: 2px 2px 0 var(--rose-primaire), 4px 4px 0 var(--cyan-primaire);
+  text-shadow: 2px 2px 0 var(--rose-primaire);
   animation: lueurLogo 1.2s ease-in-out infinite alternate;
 }
 
@@ -211,34 +195,13 @@ section {
   font-size: 1.35rem;
   color: #fff;
   padding: 0.15rem 0.8rem;
-  border-radius: 999px;
 }
 
-.lien-nav:hover {
-  background: var(--rose-clair);
-  color: var(--fond-page);
-}
-
-/* bandeau défilant sous la nav */
-.marquee-miku {
-  overflow: hidden;
-  background: var(--fond-sombre);
-  border-top: 1px solid var(--bordure);
-  color: var(--cyan-primaire);
-  font-family: var(--police-vt);
-  font-size: 1.15rem;
-  line-height: 1.6rem;
-  height: 1.6rem;
-}
-
-.marquee-miku-piste {
-  display: inline-block;
-  padding-left: 100%;
-  animation: defilement 38s linear infinite;
-}
-
-.marquee-miku-piste span:nth-child(even) {
+.lien-nav:hover,
+.lien-nav.actif {
   color: var(--rose-clair);
+  text-decoration: underline 2px var(--rose-primaire);
+  text-underline-offset: 6px;
 }
 
 .hamburger {
@@ -293,7 +256,7 @@ section {
 
   .nav-menu.active {
     background: var(--fond-bandeau);
-    border-bottom: 2px solid var(--rose-primaire);
+    border-bottom: 2px solid var(--cyan-primaire);
     transform: translateX(0);
   }
 }
@@ -324,15 +287,7 @@ section {
   font-size: 3.2rem;
   font-weight: 400;
   line-height: 1.3;
-  /* nom rempli avec les rayures du drapeau */
-  background: linear-gradient(180deg,
-      var(--rose-primaire) 0 14.28%, var(--rose-clair) 14.28% 28.57%, #fff 28.57% 42.85%,
-      var(--cyan-primaire) 42.85% 57.14%, #fff 57.14% 71.42%, var(--rose-clair) 71.42% 85.71%,
-      var(--rose-primaire) 85.71% 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 2px var(--fond-page);
-  color: transparent;
+  color: #fff;
   margin-bottom: 1.2rem;
   filter: drop-shadow(4px 4px 0 var(--rose-primaire));
   animation: lueurNom 1.5s ease-in-out infinite alternate;
@@ -392,16 +347,17 @@ section {
   gap: 0.6rem;
   border-radius: var(--rayon-bordure);
   font-weight: 800;
-  color: var(--fond-page);
-  background: var(--cyan-primaire);
+  color: #fff;
+  background: rgba(57, 197, 187, 0.12);
   border: 2px solid var(--cyan-primaire);
-  box-shadow: 4px 4px 0 var(--rose-primaire);
+  box-shadow: 4px 4px 0 var(--cyan-primaire);
   padding: 0.5rem 1.25rem;
   margin-top: 1rem;
 }
 
 .bouton-action:hover,
 .bouton-secondaire:hover {
+  border-color: var(--rose-primaire);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--rose-primaire);
   filter: brightness(1.075);
@@ -414,10 +370,10 @@ section {
 
 .bouton-secondaire {
   color: #fff;
-  background: rgba(228, 172, 205, 0.1);
-  border: 2px solid var(--rose-clair);
+  background: transparent;
+  border: 2px solid var(--cyan-primaire);
   border-radius: var(--rayon-bordure);
-  box-shadow: 4px 4px 0 var(--rose-primaire);
+  box-shadow: 4px 4px 0 var(--cyan-primaire);
   padding: 0.8rem 1.5rem;
   font-size: 0.95rem;
   font-weight: 600;
@@ -475,7 +431,7 @@ section {
 }
 
 .etiquette {
-  background: rgba(87, 204, 247, 0.12);
+  background: rgba(57, 197, 187, 0.12);
   color: #fff;
   border: 1px solid var(--cyan-primaire);
   padding: 0 0.6rem;
@@ -501,7 +457,7 @@ section {
   background: var(--fond-sombre);
   padding: 2rem 0 1.5rem;
   text-align: center;
-  border-top: 2px solid var(--rose-primaire);
+  border-top: 2px solid var(--cyan-primaire);
 }
 
 .pied-page p {
@@ -539,27 +495,17 @@ section {
   }
 
   100% {
-    filter: drop-shadow(6px 6px 0 var(--rose-primaire)) drop-shadow(0 0 10px rgba(87, 204, 247, 0.6));
+    filter: drop-shadow(6px 6px 0 var(--rose-primaire)) drop-shadow(0 0 10px rgba(57, 197, 187, 0.6));
   }
 }
 
 @keyframes lueurLogo {
   0% {
-    text-shadow: 2px 2px 0 var(--rose-primaire), 4px 4px 0 var(--cyan-primaire);
+    text-shadow: 2px 2px 0 var(--rose-primaire);
   }
 
   100% {
-    text-shadow: 2px 2px 0 var(--rose-primaire), 4px 4px 0 var(--cyan-primaire), 0 0 12px #fff;
-  }
-}
-
-@keyframes defilement {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-100%);
+    text-shadow: 2px 2px 0 var(--rose-primaire), 0 0 12px #fff;
   }
 }
 
@@ -631,6 +577,5 @@ section {
 
   .nom-banniere {
     font-size: 1.45rem;
-    -webkit-text-stroke-width: 1px;
   }
 }

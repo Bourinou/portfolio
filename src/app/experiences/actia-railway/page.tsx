@@ -77,10 +77,9 @@ export default function ActiaRailway() {
                     <div className="carte">
                         <h3>Ce que j&apos;en retiens</h3>
                         <p className="description-a-propos">
-                            Repartir d&apos;une page blanche sur un environnement imposé m&apos;a appris à structurer rigoureusement mon
-                            code et à assumer des choix d&apos;architecture. J&apos;ai progressé en développement front-end avancé, découvert
-                            le C++ et les API navigateur bas niveau, et compris la rigueur de la recherche technique (tests de latence,
-                            arbitrages client/serveur). Une expérience qui a confirmé mon attrait pour l&apos;ingénierie logicielle.
+                            Repartir d&apos;une page blanche m&apos;a appris à structurer mon code et à assumer des choix
+                            d&apos;architecture. J&apos;ai progressé en front-end, découvert le C++ et les API navigateur bas niveau,
+                            et appris à mener une recherche technique (tests de latence, arbitrages client/serveur).
                         </p>
                     </div>
 
