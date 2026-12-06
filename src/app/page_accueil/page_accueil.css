@@ -25,7 +25,7 @@
   right: -1.1rem;
   background: var(--rose-primaire);
   color: #fff;
-  font-family: var(--police-pixel);
+  font-family: var(--font-pixel), monospace;
   font-size: 1rem;
   padding: 0.6rem 0.7rem;
   border: 3px solid #fff;
@@ -58,7 +58,7 @@
   border: 2px solid var(--rose-primaire);
   border-radius: 10px;
   box-shadow: 2px 2px 0 var(--rose-primaire);
-  color: #fff;
+  color: var(--texte-sombre);
   font-family: var(--police-pixel);
   font-size: 0.7rem;
   line-height: 1.8;
@@ -96,8 +96,8 @@
 
 .a-propos,
 #formation,
-#passions,
-#experience {
+#projets,
+#contacts {
   background: var(--fond-bandeau);
   border-top: 1px solid var(--bordure);
   border-bottom: 1px solid var(--bordure);
@@ -144,7 +144,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #4A3550;
+  background: var(--bordure);
 }
 
 .item-chronologie {
@@ -331,8 +331,8 @@
 }
 
 .details-contact .bouton-action {
-  color: #fff;
-  background: rgba(57, 197, 187, 0.1);
+  color: var(--texte-sombre);
+  background: rgba(85, 205, 252, 0.1);
 }
 
 /* ====== RESPONSIVE PAGE ACCUEIL ====== */

@@ -160,7 +160,7 @@
 
 .lightbox-caption {
     margin-top: 1rem;
-    color: #fff;
+    color: var(--texte-sombre);
     font-family: var(--police-vt);
     font-size: 1.4rem;
     text-align: center;

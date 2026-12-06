@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { M_PLUS_Rounded_1c, Press_Start_2P, VT323 } from "next/font/google";
+import { Poppins, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PageLoadEffects from "@/components/PageLoadEffects";
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   description: "Portfolio de PAPE Dimitri.",
 };
 
-const mplus = M_PLUS_Rounded_1c({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -27,20 +27,13 @@ const pixel = Press_Start_2P({
   variable: "--font-pixel",
 });
 
-const vt = VT323({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-vt",
-});
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${mplus.className} ${pixel.variable} ${vt.variable}`}>
+    <html lang="fr" className={`${poppins.className} ${pixel.variable}`}>
       <body>
         <Navbar />
         <PageLoadEffects />
