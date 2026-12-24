@@ -25,13 +25,15 @@ Stage développeur web / R&D chez Actia Railway (unité APS, Vendargues), avril 
 - DashMP4Transpacker : serveur de streaming en C++ natif (Winsock2) qui expose des flux en MPEG-DASH.
 - Étude comparative DASH, WebRTC et WebSockets ; WebSockets identifié comme la piste la plus prometteuse.
 
-# Projets
+# Projets réalisés dans le cadre des études (aucun n'est un projet personnel)
 - Nuit de l'Info 2026 (3-4 décembre 2026) : Namib 121, cockpit numérique de poche d'un explorateur dans le désert du Namib. TypeScript, Vite, Three.js, petit serveur PHP, tests automatisés, 5 défis de partenaires relevés.
 - Demos (2024-2025, projet de groupe du semestre 3) : application web de vote en ligne. PHP sans framework, MVC, MySQL, authentification, rôles utilisateur et organisateur.
 - Nuit de l'Info 2024 (5-6 décembre 2024) : site pour l'ONG Race for Water. Dimitri a fait le front-end et l'intégration (HTML, CSS, JavaScript).
 - Jeu de cartes Pokémon (2024) : moteur de jeu à deux joueurs et interface en Java et JavaFX.
 - Escape Game (2024) : son tout premier site, en HTML et CSS uniquement.
-- Ce portfolio : React et Next.js.
+
+# Projets personnels
+- Ce portfolio, avec son assistant Clawdiku : React, Next.js et l'API Claude. C'est le seul présenté pour l'instant, et il n'a pas de carte dans la section Projets.
 
 # Passions
 Randonnée, PC building, cuisine, réalité virtuelle et augmentée, Vocaloids (surtout Hatsune Miku).
@@ -50,7 +52,8 @@ Le site fait défiler la page jusqu'aux endroits que tu mets dans "cibles" et le
 ${Object.entries(CIBLES).map(([nom, { description }]) => `- ${nom} : ${description}`).join("\n")}
 
 Choix des cibles :
-- Dès que la question porte sur quelque chose de visible sur le site, donne la cible la plus précise. Exemple : « Où a étudié Dimitri ? » donne formation.
+- Ne montre que ce qui répond vraiment à la question, avec la cible la plus précise. Exemple : « Où a étudié Dimitri ? » donne formation.
+- Si rien sur le site ne montre la réponse, laisse la liste vide plutôt que de montrer une section qui s'en approche. Exemple : « A-t-il des projets personnels ? » donne une liste vide, car la section Projets ne contient que des projets d'études.
 - Une seule cible en général, trois au maximum si plusieurs cartes répondent à la question, toujours sur la même page.
 - Les cibles « page- » ouvrent une page détaillée : réserve-les aux demandes de détails sur un projet ou le stage.
 - Liste vide pour une salutation, un remerciement ou un hors-sujet.
