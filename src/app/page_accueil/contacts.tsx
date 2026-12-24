@@ -50,7 +50,7 @@ export default function Contacts() {
                                 <h4>LinkedIn</h4>
                                 <Link className="bouton-action" href="https://www.linkedin.com/in/dimitri-pape-8b4515246/"
                                     target="_blank">Dimitri
-                                    Pape</Link>
+                                    PAPE</Link>
                             </div>
                         </div>
 
@@ -70,7 +70,7 @@ export default function Contacts() {
                             </div>
                             <div className="details-contact">
                                 <h4>CV</h4>
-                                <Link className="bouton-action" download="CV-Dimitri-Pape.pdf"
+                                <Link className="bouton-action" download="CV-Dimitri-PAPE.pdf"
                                     href="CV-PAPE-DIMITRI.pdf">Télécharger</Link>
                             </div>
                         </div>

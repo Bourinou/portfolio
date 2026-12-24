@@ -1,6 +1,6 @@
 'use client';
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { MdClose, MdSend } from "react-icons/md";
 import { CIBLES, HISTORIQUE_MAX, LONGUEUR_MAX_QUESTION, selecteurDe, type MessageChat } from "@/lib/cibles";
 import MiniClaude from "./MiniClaude";
@@ -9,6 +9,7 @@ import "./Chat.css";
 const BIENVENUE = "Coucou, moi c'est Clawdiku ! Pose-moi une question sur Dimitri et je t'emmène au bon endroit du site ♪";
 const SUGGESTIONS = ["Où a étudié Dimitri ?", "Parle-moi de son stage", "Quels langages connaît-il ?"];
 const DUREE_SURLIGNAGE = 5000;
+const TAILLE_MIN = { largeur: 300, hauteur: 320 };
 
 const sansSlashFinal = (chemin: string) => chemin.replace(/\/+$/, "") || "/";
 
@@ -21,6 +22,8 @@ export default function Chat() {
   // réponse affichée à côté de la mascotte quand la fenêtre se replie
   const [bulle, setBulle] = useState("");
   const [cibles, setCibles] = useState<string[]>([]);
+  // taille choisie par le visiteur (le CSS l'empêche de dépasser l'écran)
+  const [taille, setTaille] = useState<{ largeur: number; hauteur: number } | null>(null);
 
   const router = useRouter();
   const page = sansSlashFinal(usePathname());
@@ -77,6 +80,25 @@ export default function Chat() {
   const fermer = () => {
     setOuvert(false);
     mascotte.current?.focus();
+  };
+
+  const redimensionner = (largeur: number, hauteur: number) => setTaille({
+    largeur: Math.max(TAILLE_MIN.largeur, largeur),
+    hauteur: Math.max(TAILLE_MIN.hauteur, hauteur),
+  });
+
+  // la fenêtre est ancrée en bas à droite : on l'agrandit depuis le coin opposé
+  const tirerPoignee = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!fenetre.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const { right, bottom } = fenetre.current.getBoundingClientRect();
+    redimensionner(right - e.clientX, bottom - e.clientY);
+  };
+
+  const flechesPoignee = (e: KeyboardEvent) => {
+    const pas = { ArrowLeft: [20, 0], ArrowRight: [-20, 0], ArrowUp: [0, 20], ArrowDown: [0, -20] }[e.key];
+    if (!pas || !fenetre.current) return;
+    e.preventDefault();
+    redimensionner(fenetre.current.offsetWidth + pas[0], fenetre.current.offsetHeight + pas[1]);
   };
 
   // la fenêtre cacherait-elle une bonne partie de ce qu'on veut montrer ?
@@ -137,7 +159,22 @@ export default function Chat() {
   return (
     <aside className="chat" aria-label="Assistant du portfolio" onKeyDown={(e) => e.key === "Escape" && ouvert && fermer()}>
       {ouvert && (
-        <div className="fenetre-chat" ref={fenetre} role="dialog" aria-label="Discuter avec Clawdiku">
+        <div
+          className="fenetre-chat"
+          ref={fenetre}
+          role="dialog"
+          aria-label="Discuter avec Clawdiku"
+          style={taille ? { "--largeur": `${taille.largeur}px`, "--hauteur": `${taille.hauteur}px` } as CSSProperties : undefined}
+        >
+          <button
+            type="button"
+            className="poignee-chat"
+            aria-label="Redimensionner la fenêtre (flèches du clavier)"
+            title="Redimensionner"
+            onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+            onPointerMove={tirerPoignee}
+            onKeyDown={flechesPoignee}
+          />
           <div className="entete-chat">
             <div>
               <p className="nom-chat">Clawdiku</p>
