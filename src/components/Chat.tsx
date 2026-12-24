@@ -1,8 +1,9 @@
 'use client';
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
-import { MdClose, MdSend } from "react-icons/md";
+import { MdClose, MdDeleteOutline, MdSend } from "react-icons/md";
 import { CIBLES, HISTORIQUE_MAX, LONGUEUR_MAX_QUESTION, selecteurDe, type MessageChat } from "@/lib/cibles";
+import { effacerConversation, garderConversation, lireConversation } from "@/lib/conversation";
 import MiniClaude from "./MiniClaude";
 import "./Chat.css";
 
@@ -19,6 +20,7 @@ export default function Chat() {
   const [saisie, setSaisie] = useState("");
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState("");
+  const [confirmation, setConfirmation] = useState(false);
   // réponse affichée à côté de la mascotte quand la fenêtre se replie
   const [bulle, setBulle] = useState("");
   const [cibles, setCibles] = useState<string[]>([]);
@@ -72,14 +74,28 @@ export default function Chat() {
       .forEach((animation) => animation.updatePlaybackRate(enCours ? 2 : 1));
   }, [enCours]);
 
+  // supprime une conversation périmée dès la visite, même si le chat reste fermé
+  useEffect(() => {
+    lireConversation();
+  }, []);
+
   const ouvrir = () => {
+    if (messages.length === 0) setMessages(lireConversation());
     setBulle("");
     setOuvert(true);
   };
 
   const fermer = () => {
     setOuvert(false);
+    setConfirmation(false);
     mascotte.current?.focus();
+  };
+
+  const effacer = () => {
+    effacerConversation();
+    setMessages([]);
+    setErreur("");
+    setConfirmation(false);
   };
 
   const redimensionner = (largeur: number, hauteur: number) => setTaille({
@@ -129,7 +145,9 @@ export default function Chat() {
       const donnees = await retour.json();
       if (!retour.ok) throw new Error(donnees.erreur);
 
-      setMessages([...conversation, { role: "assistant", texte: donnees.reponse }]);
+      const suite: MessageChat[] = [...conversation, { role: "assistant", texte: donnees.reponse }];
+      setMessages(suite);
+      garderConversation(suite);
       setCibles(donnees.cibles);
       const destination = donnees.cibles.length > 0 && CIBLES[donnees.cibles[0]].page;
       // l'adresse actuelle, car le visiteur a pu changer de page pendant l'attente
@@ -180,7 +198,12 @@ export default function Chat() {
               <p className="nom-chat">Clawdiku</p>
               <p className="mention-chat">IA propulsée par Claude, peut se tromper</p>
             </div>
-            <button type="button" className="bouton-chat" onClick={fermer} aria-label="Fermer la discussion"><MdClose /></button>
+            <div className="boutons-entete">
+              {messages.length > 0 && (
+                <button type="button" className="bouton-chat" onClick={() => setConfirmation(true)} disabled={enCours || confirmation} title="Effacer la conversation" aria-label="Effacer la conversation"><MdDeleteOutline /></button>
+              )}
+              <button type="button" className="bouton-chat" onClick={fermer} aria-label="Fermer la discussion"><MdClose /></button>
+            </div>
           </div>
 
           <div className="fil-chat" ref={fil} aria-live="polite">
@@ -197,7 +220,13 @@ export default function Chat() {
             )}
           </div>
 
-          <form className="saisie-chat" onSubmit={soumettre}>
+          {confirmation ? (
+            <div className="confirmation-chat" role="alertdialog" aria-label="Effacer toute la conversation ?">
+              <p>Effacer toute la conversation ?</p>
+              <button type="button" onClick={() => setConfirmation(false)} autoFocus>Annuler</button>
+              <button type="button" className="danger" onClick={effacer}>Effacer</button>
+            </div>
+          ) : <form className="saisie-chat" onSubmit={soumettre}>
             <input
               ref={champ}
               value={saisie}
@@ -207,7 +236,7 @@ export default function Chat() {
               aria-label="Ta question sur Dimitri"
             />
             <button type="submit" className="bouton-chat" disabled={enCours || !saisie.trim()} aria-label="Envoyer"><MdSend /></button>
-          </form>
+          </form>}
         </div>
       )}
 
