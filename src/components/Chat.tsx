@@ -29,14 +29,9 @@ export default function Chat() {
   const champ = useRef<HTMLInputElement>(null);
   const mascotte = useRef<HTMLButtonElement>(null);
 
-  // emmène le visiteur aux cibles et les surligne, une fois sur la bonne page
+  // défile jusqu'aux cibles et les surligne, une fois sur la bonne page
   useEffect(() => {
-    if (cibles.length === 0) return;
-    const destination = CIBLES[cibles[0]].page;
-    if (page !== destination) {
-      router.push(destination, { scroll: false });
-      return;
-    }
+    if (cibles.length === 0 || page !== CIBLES[cibles[0]].page) return;
 
     const elements = cibles
       .map((cible) => document.querySelector<HTMLElement>(selecteurDe(cible)))
@@ -53,8 +48,10 @@ export default function Chat() {
     return () => {
       clearTimeout(minuteur);
       effacer();
+      // le visiteur quitte la page : on oublie les cibles pour ne pas l'y ramener
+      setCibles((actuelles) => (actuelles === cibles ? [] : actuelles));
     };
-  }, [cibles, page, router]);
+  }, [cibles, page]);
 
   useEffect(() => {
     fil.current?.scrollTo({ top: fil.current.scrollHeight });
@@ -64,6 +61,13 @@ export default function Chat() {
     // pas sur écran tactile : le clavier cacherait la discussion
     if (ouvert && window.matchMedia("(hover: hover)").matches) champ.current?.focus();
   }, [ouvert]);
+
+  // les couettes s'agitent quand il réfléchit (changer la durée en CSS les ferait sauter)
+  useEffect(() => {
+    mascotte.current?.getAnimations({ subtree: true })
+      .filter((animation) => (animation as CSSAnimation).animationName === "ondule")
+      .forEach((animation) => animation.updatePlaybackRate(enCours ? 2 : 1));
+  }, [enCours]);
 
   const ouvrir = () => {
     setBulle("");
@@ -105,6 +109,11 @@ export default function Chat() {
 
       setMessages([...conversation, { role: "assistant", texte: donnees.reponse }]);
       setCibles(donnees.cibles);
+      const destination = donnees.cibles.length > 0 && CIBLES[donnees.cibles[0]].page;
+      // l'adresse actuelle, car le visiteur a pu changer de page pendant l'attente
+      if (destination && destination !== sansSlashFinal(window.location.pathname)) {
+        router.push(destination, { scroll: false });
+      }
       if (donnees.cibles.some(cacheraitLaCible)) {
         setBulle(donnees.reponse);
         setOuvert(false);
@@ -175,7 +184,7 @@ export default function Chat() {
       <button
         type="button"
         ref={mascotte}
-        className={`mascotte-chat ${enCours ? "reflechit" : ""}`}
+        className="mascotte-chat"
         onClick={ouvert ? fermer : ouvrir}
         aria-expanded={ouvert}
         aria-label={ouvert ? "Fermer la discussion" : "Poser une question à Clawdiku"}

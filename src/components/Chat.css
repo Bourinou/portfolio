@@ -36,13 +36,14 @@
 .mascotte-chat {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  /* à droite : la mascotte ne bouge pas quand l'invitation disparaît */
+  align-items: flex-end;
   gap: 0.5rem;
 }
 
 .mini-claude {
   display: block;
-  width: 105px;
+  width: 104px;
   height: auto;
   overflow: visible;
   filter: drop-shadow(3px 3px 0 var(--rose-primaire));
@@ -50,21 +51,30 @@
 }
 
 .mascotte-chat:hover .mini-claude {
-  filter: drop-shadow(4px 4px 0 var(--cyan-primaire));
+  filter: drop-shadow(3px 3px 0 var(--cyan-primaire));
 }
 
-/* les couettes se balancent depuis leur ruban */
+/* les couettes ondulent par pixels entiers, de plus en plus vers la pointe */
 .couette {
-  transform-origin: 7px 2px;
-  animation: balance 1.6s ease-in-out infinite alternate;
+  --sens: 1px;
 }
 
-.mascotte-chat:hover .couette,
-.reflechit .couette {
-  animation-duration: 0.35s;
+/* dessinée en miroir : le sens s'inverse pour onduler du même côté */
+.couette.droite {
+  --sens: -1px;
 }
 
-.corps .pixels-n {
+.couette-milieu {
+  --force: 1;
+  animation: ondule 1.8s steps(3, jump-none) infinite alternate;
+}
+
+.couette-pointe {
+  --force: 2;
+  animation: ondule 1.8s steps(5, jump-none) infinite alternate;
+}
+
+.oeil {
   transform-box: fill-box;
   transform-origin: center;
   animation: cligne 4s infinite;
@@ -87,13 +97,13 @@
   }
 }
 
-@keyframes balance {
+@keyframes ondule {
   from {
-    transform: rotate(-3deg);
+    transform: translateX(calc(var(--force) * var(--sens) * -1));
   }
 
   to {
-    transform: rotate(9deg);
+    transform: translateX(calc(var(--force) * var(--sens)));
   }
 }
 
@@ -358,6 +368,6 @@ section.surligne > .conteneur > .titre-section {
   }
 
   .mini-claude {
-    width: 80px;
+    width: 78px;
   }
 }
