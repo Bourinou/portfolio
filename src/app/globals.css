@@ -265,7 +265,7 @@ section {
 /* ====== BANNIÈRE ====== */
 
 .banniere {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: var(--hauteur-nav) 0 0;
