@@ -572,6 +572,10 @@ section {
     padding: 3rem 0;
   }
 
+  .banniere {
+    padding-bottom: 1.5rem;
+  }
+
   .logo-nav {
     font-size: 1.3rem;
   }
