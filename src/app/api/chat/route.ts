@@ -80,8 +80,12 @@ export async function POST(requete: Request) {
   const messages = corps.length <= TAILLE_MAX_REQUETE ? lireMessages(corps) : null;
   if (!messages) return erreur("Je n'ai pas compris ce message, tu peux reformuler ?", 400);
 
-  // Vercel remplit lui-même cet en-tête, le visiteur ne peut pas le falsifier
-  const visiteur = requete.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnu";
+  // bourinou.dev passe par Cloudflare : Vercel ne voit alors que l'adresse de Cloudflare,
+  // partagée entre visiteurs. En appelant Vercel directement, on peut falsifier l'en-tête
+  // de Cloudflare, mais les limites totales s'appliquent quand même.
+  const visiteur = requete.headers.get("cf-connecting-ip")
+    ?? requete.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? "inconnu";
   const refus = compterQuestion(visiteur);
   if (refus === "tranche") return erreur("Doucement, mes couettes s'emmêlent ! Réessaie dans quelques minutes.", 429);
   if (refus === "total") return erreur(QUOTA_EPUISE, 503);
