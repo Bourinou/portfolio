@@ -5,7 +5,7 @@ import { compterDepense, compterQuestion } from "@/lib/limites";
 
 export const maxDuration = 60;
 
-const TAILLE_MAX_REQUETE = 20_000;
+const TAILLE_MAX_REQUETE = 30_000;
 const LONGUEUR_MAX_REPONSE = 1_500;
 
 const FORMAT = {
