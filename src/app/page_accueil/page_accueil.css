@@ -315,7 +315,7 @@
   justify-content: center;
   margin: 0 auto 1rem;
   font-size: 2rem;
-  color: var(--cyan-primaire);
+  color: var(--texte-sombre);
 }
 
 .details-contact h4 {
@@ -323,11 +323,11 @@
   font-family: var(--police-vt);
   font-size: 1.4rem;
   font-weight: 400;
-  color: var(--cyan-primaire);
+  color: var(--texte-sombre);
 }
 
 .details-contact a {
-  color: var(--texte-clair);
+  color: var(--texte-sombre);
 }
 
 .details-contact .bouton-action {
