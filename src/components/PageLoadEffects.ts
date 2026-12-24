@@ -1,7 +1,10 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function PageLoadEffects() {
+    const pathname = usePathname();
+
     useEffect(() => {
         document.body.classList.add('charge');
         document.body.classList.add('apparition');
@@ -17,6 +20,6 @@ export default function PageLoadEffects() {
             }
             ageText.textContent = age.toString() + ' ans';
         }
-    }, []);
+    }, [pathname]);
     return null;
 }
