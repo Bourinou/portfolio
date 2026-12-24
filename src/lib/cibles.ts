@@ -56,7 +56,7 @@ export const selecteurDe = (cible: string) => CIBLES[cible].selecteur ?? `#${cib
 
 // limites partagées entre la fenêtre de chat et la route /api/chat
 export const LONGUEUR_MAX_QUESTION = 300;
-export const HISTORIQUE_MAX = 9; // impair : commence et finit par une question
+export const HISTORIQUE_MAX = 21; // les 20 derniers messages et la nouvelle question (impair : commence et finit par une question)
 
 export interface MessageChat {
   role: "user" | "assistant";
