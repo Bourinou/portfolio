@@ -122,10 +122,11 @@
 /* ====== FENÊTRE ====== */
 
 .fenetre-chat {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: min(360px, calc(100vw - 2.5rem));
-  height: min(460px, calc(100dvh - var(--hauteur-nav) - 8rem));
+  width: min(var(--largeur, 360px), calc(100vw - 2.5rem));
+  height: min(var(--hauteur, 460px), calc(100dvh - var(--hauteur-nav) - 8rem));
   background: var(--fond-carte);
   border: 2px solid var(--cyan-primaire);
   border-radius: 14px;
@@ -134,11 +135,47 @@
   animation: apparitionChat 0.2s ease-out;
 }
 
+/* coin haut gauche à tirer, sur PC seulement */
+.poignee-chat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  touch-action: none;
+}
+
+.chat .poignee-chat {
+  cursor: nwse-resize;
+}
+
+.poignee-chat::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  border-top: 3px solid var(--rose-clair);
+  border-left: 3px solid var(--rose-clair);
+  border-top-left-radius: 6px;
+}
+
+.poignee-chat:hover::before {
+  border-color: var(--cyan-primaire);
+}
+
+@media (max-width: 768px), (hover: none) {
+  .poignee-chat {
+    display: none;
+  }
+}
+
 .entete-chat {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.4rem;
   background: var(--fond-bandeau);
   border-bottom: 2px solid var(--cyan-primaire);
 }
