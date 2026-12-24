@@ -10,7 +10,7 @@ export default function Projets() {
                 <div className="grille-projets">
 
                     <Link href="projets/ndi2026">
-                        <div className="carte">
+                        <div className="carte" id="projet-ndi2026">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>
@@ -27,7 +27,7 @@ export default function Projets() {
                     </Link>
 
                     <Link href="projets/demos">
-                        <div className="carte">
+                        <div className="carte" id="projet-demos">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>
@@ -45,7 +45,7 @@ export default function Projets() {
                     </Link>
 
                     <Link href="projets/ndi2024">
-                        <div className="carte">
+                        <div className="carte" id="projet-ndi2024">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>
@@ -62,7 +62,7 @@ export default function Projets() {
                     </Link>
 
                     <Link href="projets/pokemongame">
-                        <div className="carte">
+                        <div className="carte" id="projet-pokemon">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>
@@ -79,7 +79,7 @@ export default function Projets() {
                     </Link>
 
                     <Link href="projets/escapegame">
-                        <div className="carte">
+                        <div className="carte" id="projet-escapegame">
                             <div className="indicateur-carte">
                                 <FaExternalLinkAlt />
                             </div>

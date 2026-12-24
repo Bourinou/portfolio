@@ -1,0 +1,188 @@
+'use client';
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { MdClose, MdSend } from "react-icons/md";
+import { CIBLES, HISTORIQUE_MAX, LONGUEUR_MAX_QUESTION, selecteurDe, type MessageChat } from "@/lib/cibles";
+import MiniClaude from "./MiniClaude";
+import "./Chat.css";
+
+const BIENVENUE = "Coucou, moi c'est Clawdiku ! Pose-moi une question sur Dimitri et je t'emmène au bon endroit du site ♪";
+const SUGGESTIONS = ["Où a étudié Dimitri ?", "Parle-moi de son stage", "Quels langages connaît-il ?"];
+const DUREE_SURLIGNAGE = 5000;
+
+const sansSlashFinal = (chemin: string) => chemin.replace(/\/+$/, "") || "/";
+
+export default function Chat() {
+  const [ouvert, setOuvert] = useState(false);
+  const [messages, setMessages] = useState<MessageChat[]>([]);
+  const [saisie, setSaisie] = useState("");
+  const [enCours, setEnCours] = useState(false);
+  const [erreur, setErreur] = useState("");
+  // réponse affichée à côté de la mascotte quand la fenêtre se replie
+  const [bulle, setBulle] = useState("");
+  const [cibles, setCibles] = useState<string[]>([]);
+
+  const router = useRouter();
+  const page = sansSlashFinal(usePathname());
+  const fenetre = useRef<HTMLDivElement>(null);
+  const fil = useRef<HTMLDivElement>(null);
+  const champ = useRef<HTMLInputElement>(null);
+  const mascotte = useRef<HTMLButtonElement>(null);
+
+  // emmène le visiteur aux cibles et les surligne, une fois sur la bonne page
+  useEffect(() => {
+    if (cibles.length === 0) return;
+    const destination = CIBLES[cibles[0]].page;
+    if (page !== destination) {
+      router.push(destination, { scroll: false });
+      return;
+    }
+
+    const elements = cibles
+      .map((cible) => document.querySelector<HTMLElement>(selecteurDe(cible)))
+      .filter((element) => element !== null);
+    if (elements.length === 0) return;
+
+    const premier = elements[0];
+    const tropHaut = premier.offsetHeight > window.innerHeight * 0.7;
+    premier.scrollIntoView({ behavior: "smooth", block: tropHaut ? "start" : "center" });
+    elements.forEach((element) => element.classList.add("surligne"));
+
+    const effacer = () => elements.forEach((element) => element.classList.remove("surligne"));
+    const minuteur = setTimeout(effacer, DUREE_SURLIGNAGE);
+    return () => {
+      clearTimeout(minuteur);
+      effacer();
+    };
+  }, [cibles, page, router]);
+
+  useEffect(() => {
+    fil.current?.scrollTo({ top: fil.current.scrollHeight });
+  }, [messages, enCours, erreur, ouvert]);
+
+  useEffect(() => {
+    // pas sur écran tactile : le clavier cacherait la discussion
+    if (ouvert && window.matchMedia("(hover: hover)").matches) champ.current?.focus();
+  }, [ouvert]);
+
+  const ouvrir = () => {
+    setBulle("");
+    setOuvert(true);
+  };
+
+  const fermer = () => {
+    setOuvert(false);
+    mascotte.current?.focus();
+  };
+
+  // la fenêtre cacherait-elle une bonne partie de ce qu'on veut montrer ?
+  const cacheraitLaCible = (cible: string) => {
+    const cadre = fenetre.current?.getBoundingClientRect();
+    if (!cadre) return false;
+    const element = CIBLES[cible].page === page ? document.querySelector(selecteurDe(cible)) : null;
+    const { left, right } = (element ?? document.documentElement).getBoundingClientRect();
+    return Math.min(right, cadre.right) - Math.max(left, cadre.left) > (right - left) * 0.25;
+  };
+
+  const envoyer = async (question: string) => {
+    const texte = question.trim();
+    if (!texte || enCours) return;
+    const conversation: MessageChat[] = [...messages, { role: "user", texte }];
+    setMessages(conversation);
+    setSaisie("");
+    setErreur("");
+    setEnCours(true);
+
+    try {
+      // slash final : évite la redirection de `trailingSlash`
+      const retour = await fetch("/api/chat/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: conversation.slice(-HISTORIQUE_MAX) }),
+      });
+      const donnees = await retour.json();
+      if (!retour.ok) throw new Error(donnees.erreur);
+
+      setMessages([...conversation, { role: "assistant", texte: donnees.reponse }]);
+      setCibles(donnees.cibles);
+      if (donnees.cibles.some(cacheraitLaCible)) {
+        setBulle(donnees.reponse);
+        setOuvert(false);
+      }
+    } catch (e) {
+      // la question revient dans le champ pour pouvoir la renvoyer
+      setMessages(messages);
+      setSaisie(texte);
+      const duServeur = e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) && e.message;
+      setErreur(duServeur || "Je n'arrive pas à me connecter, réessaie dans un instant !");
+    } finally {
+      setEnCours(false);
+    }
+  };
+
+  const soumettre = (e: FormEvent) => {
+    e.preventDefault();
+    envoyer(saisie);
+  };
+
+  return (
+    <aside className="chat" aria-label="Assistant du portfolio" onKeyDown={(e) => e.key === "Escape" && ouvert && fermer()}>
+      {ouvert && (
+        <div className="fenetre-chat" ref={fenetre} role="dialog" aria-label="Discuter avec Clawdiku">
+          <div className="entete-chat">
+            <div>
+              <p className="nom-chat">Clawdiku</p>
+              <p className="mention-chat">IA propulsée par Claude, peut se tromper</p>
+            </div>
+            <button type="button" className="bouton-chat" onClick={fermer} aria-label="Fermer la discussion"><MdClose /></button>
+          </div>
+
+          <div className="fil-chat" ref={fil} aria-live="polite">
+            <p className="message-chat assistant">{BIENVENUE}</p>
+            {messages.map(({ role, texte }, i) => <p key={i} className={`message-chat ${role}`}>{texte}</p>)}
+            {enCours && <p className="message-chat assistant attente" aria-label="Clawdiku réfléchit"><span /><span /><span /></p>}
+            {erreur && <p className="message-chat assistant erreur">{erreur}</p>}
+            {messages.length === 0 && !enCours && (
+              <div className="suggestions-chat">
+                {SUGGESTIONS.map((question) => (
+                  <button key={question} type="button" onClick={() => envoyer(question)}>{question}</button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <form className="saisie-chat" onSubmit={soumettre}>
+            <input
+              ref={champ}
+              value={saisie}
+              onChange={(e) => setSaisie(e.target.value)}
+              maxLength={LONGUEUR_MAX_QUESTION}
+              placeholder="Ta question sur Dimitri..."
+              aria-label="Ta question sur Dimitri"
+            />
+            <button type="submit" className="bouton-chat" disabled={enCours || !saisie.trim()} aria-label="Envoyer"><MdSend /></button>
+          </form>
+        </div>
+      )}
+
+      {!ouvert && bulle && (
+        <div className="bulle-chat" role="status">
+          <button type="button" className="texte-bulle" onClick={ouvrir} title="Continuer la discussion">{bulle}</button>
+          <button type="button" className="bouton-chat" onClick={() => setBulle("")} aria-label="Fermer la réponse"><MdClose /></button>
+        </div>
+      )}
+
+      <button
+        type="button"
+        ref={mascotte}
+        className={`mascotte-chat ${enCours ? "reflechit" : ""}`}
+        onClick={ouvert ? fermer : ouvrir}
+        aria-expanded={ouvert}
+        aria-label={ouvert ? "Fermer la discussion" : "Poser une question à Clawdiku"}
+      >
+        {!ouvert && !bulle && <span className="invitation-chat">Une question ?</span>}
+        <MiniClaude />
+      </button>
+    </aside>
+  );
+}

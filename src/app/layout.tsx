@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PageLoadEffects from "@/components/PageLoadEffects";
 import Footer from "@/components/Footer";
+import Chat from "@/components/Chat";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function RootLayout({
         <PageLoadEffects />
         <main> {children} </main>
         <Footer />
+        <Chat />
         <SpeedInsights />
       </body>
     </html>
