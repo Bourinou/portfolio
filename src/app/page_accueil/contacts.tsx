@@ -18,7 +18,7 @@ export default function Contacts() {
                 <h2 className="titre-section">Me Contacter</h2>
                 <div className="contenu-contact">
                     <div className="infos-contact">
-                        <div className="carte" data-delay="0">
+                        <div className="carte" id="contact-email" data-delay="0">
                             <div className="icone-contact">
                                 <MdMail />
                             </div>
@@ -30,7 +30,7 @@ export default function Contacts() {
                             </div>
                         </div>
 
-                        <div className="carte" data-delay="100">
+                        <div className="carte" id="contact-telephone" data-delay="100">
                             <div className="icone-contact">
                                 <MdPhone />
                             </div>
@@ -42,7 +42,7 @@ export default function Contacts() {
                             </div>
                         </div>
 
-                        <div className="carte" data-delay="300">
+                        <div className="carte" id="contact-linkedin" data-delay="300">
                             <div className="icone-contact">
                                 <FaLinkedin />
                             </div>
@@ -54,7 +54,7 @@ export default function Contacts() {
                             </div>
                         </div>
 
-                        <div className="carte" data-delay="400">
+                        <div className="carte" id="contact-github" data-delay="400">
                             <div className="icone-contact">
                                 <FaGithub />
                             </div>
@@ -64,7 +64,7 @@ export default function Contacts() {
                             </div>
                         </div>
 
-                        <div className="carte" data-delay="500">
+                        <div className="carte" id="contact-cv" data-delay="500">
                             <div className="icone-contact">
                                 <MdDownload />
                             </div>
