@@ -84,7 +84,7 @@ export async function POST(requete: Request) {
   const visiteur = requete.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnu";
   const refus = compterQuestion(visiteur);
   if (refus === "tranche") return erreur("Doucement, mes couettes s'emmêlent ! Réessaie dans quelques minutes.", 429);
-  if (refus === "budget") return erreur(QUOTA_EPUISE, 503);
+  if (refus === "total") return erreur(QUOTA_EPUISE, 503);
   if (refus === "jour") return erreur("J'ai beaucoup parlé aujourd'hui, reviens me voir demain !", 429);
 
   try {
