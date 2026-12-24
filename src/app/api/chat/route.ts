@@ -21,6 +21,9 @@ const FORMAT = {
   },
 };
 
+const QUOTA_EPUISE = "Mon quota de discussion est épuisé pour le moment, je ne peux plus répondre. "
+  + "Tu peux continuer à explorer le site, ou écrire directement à Dimitri depuis la section Contact !";
+
 const erreur = (message: string, status: number) => Response.json({ erreur: message }, { status });
 
 // renvoie la conversation si elle est valide, sinon null
@@ -53,6 +56,14 @@ function lireReponse(json: string) {
   };
 }
 
+// plus de crédit, ou limite de dépense atteinte (la nôtre ou celle du compte)
+function quotaEpuise(e: unknown) {
+  if (!(e instanceof Anthropic.APIError)) return false;
+  if (e.status === 402 || e.errorCode === "enforced_spend_limit_reached") return true;
+  // ces deux cas arrivent en 400 sans code dédié : seul le message les distingue
+  return e.status === 400 && /API usage limits|credit balance/i.test(e.apiMessage ?? e.message);
+}
+
 export async function POST(requete: Request) {
   // réservé aux pages du site
   const origine = requete.headers.get("origin");
@@ -73,19 +84,17 @@ export async function POST(requete: Request) {
   const visiteur = requete.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnu";
   const refus = compterQuestion(visiteur);
   if (refus === "tranche") return erreur("Doucement, mes couettes s'emmêlent ! Réessaie dans quelques minutes.", 429);
-  if (refus) return erreur("J'ai beaucoup parlé aujourd'hui, reviens me voir demain !", 429);
+  if (refus === "budget") return erreur(QUOTA_EPUISE, 503);
+  if (refus === "jour") return erreur("J'ai beaucoup parlé aujourd'hui, reviens me voir demain !", 429);
 
   try {
     const client = new Anthropic({ timeout: 25_000, maxRetries: 1 });
-    const message = await client.beta.messages.create({
-      model: "claude-sonnet-5-6",
-      max_tokens: 3000,
-      output_config: { effort: "low", format: FORMAT },
+    const message = await client.messages.create({
+      model: "claude-haiku-5-5",
+      max_tokens: 8000, // la réflexion compte dedans
+      output_config: { effort: "high", format: FORMAT },
       system: [{ type: "text", text: CONSIGNES, cache_control: { type: "ephemeral" } }],
       messages: messages.map(({ role, texte }) => ({ role, content: texte })),
-      // si un filtre de sécurité refuse à tort, un autre modèle prend le relais
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
     });
     compterDepense(message.usage);
 
@@ -97,6 +106,10 @@ export async function POST(requete: Request) {
     const texte = message.content.findLast((bloc) => bloc.type === "text");
     return Response.json(lireReponse(texte?.text ?? ""));
   } catch (e) {
+    if (quotaEpuise(e)) {
+      console.error("Chat : crédit ou limite de dépense Anthropic épuisés.");
+      return erreur(QUOTA_EPUISE, 503);
+    }
     if (e instanceof Anthropic.RateLimitError) {
       console.error("Chat : limite de l'API Anthropic atteinte.");
       return erreur("Trop de monde me parle en même temps, réessaie dans une minute !", 503);

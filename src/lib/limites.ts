@@ -8,11 +8,11 @@ const JOUR = 24 * 60 * MINUTE;
 const PAR_TRANCHE = 20;
 const PAR_JOUR = 60;
 
-// 50 $ par mois au plus, répartis sur 31 jours
-const BUDGET_PAR_JOUR = 50 / 31;
+// 40 $ par mois au plus, répartis sur 31 jours
+const BUDGET_PAR_JOUR = 40 / 31;
 
-// tarifs de Claude Sonnet 5.6, en dollars par token
-const PRIX = { entree: 2e-6, ecritureCache: 2.5e-6, lectureCache: 0.1e-6, sortie: 10e-6 };
+// tarifs de Claude Haiku 5.5, en dollars par token
+const PRIX = { entree: 0.1e-6, ecritureCache: 0.125e-6, lectureCache: 0.01e-6, sortie: 0.5e-6 };
 
 const parVisiteur = new Map<string, number[]>();
 let depenses: { date: number; cout: number }[] = [];
