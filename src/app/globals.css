@@ -452,6 +452,17 @@ section {
   padding-bottom: 1%;
 }
 
+.badge-en-cours {
+  display: inline-block;
+  background: var(--rose-primaire);
+  color: var(--texte-sombre);
+  padding: 0 0.7rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
 /* ====== PIED DE PAGE ====== */
 
 .pied-page {

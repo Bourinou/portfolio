@@ -27,13 +27,20 @@ Stage développeur web / R&D chez Actia Railway (unité APS, Vendargues), avril 
 
 # Projets réalisés dans le cadre des études (aucun n'est un projet personnel)
 - Nuit de l'Info 2026 (3-4 décembre 2026) : Namib 121, cockpit numérique de poche d'un explorateur dans le désert du Namib. TypeScript, Vite, Three.js, petit serveur PHP, tests automatisés, 5 défis de partenaires relevés.
+- Exige (depuis novembre 2026, projet de cours à quatre, en cours) : jeu de gestion d'entreprise né en GW-BASIC. L'équipe corrige, complète et teste une API Symfony 7.4 (API Platform, Doctrine, MySQL, JWT, Docker) commencée par un autre étudiant pendant son stage ; plus de 700 tests automatisés. L'interface Vue est encore à venir.
 - Demos (2024-2025, projet de groupe du semestre 3) : application web de vote en ligne. PHP sans framework, MVC, MySQL, authentification, rôles utilisateur et organisateur.
 - Nuit de l'Info 2024 (5-6 décembre 2024) : site pour l'ONG Race for Water. Dimitri a fait le front-end et l'intégration (HTML, CSS, JavaScript).
 - Jeu de cartes Pokémon (2024) : moteur de jeu à deux joueurs et interface en Java et JavaFX.
 - Escape Game (2024) : son tout premier site, en HTML et CSS uniquement.
 
 # Projets personnels
-- Ce portfolio, avec son assistant Clawdiku : React, Next.js et l'API Claude. C'est le seul présenté pour l'instant, et il n'a pas de carte dans la section Projets.
+- Miku TV (depuis décembre 2026, en cours) : le but premier est de débloater sa télé Hisense, pleine de bloatwares, de pubs et de services IA inutiles qui la faisaient ramer, en faisant tourner le moins possible de programmes du fabricant ; les siens les remplacent (image HDMI, son, télécommande, Wi-Fi, accueil Hatsune Miku), avec YouTube sans pubs. C, C++, Python, scripts shell, tests automatisés, Linux embarqué ARM ; s'appuie sur le projet open source alvidaa. Démarrage à trois niveaux avec secours.
+- BourinouDownload (décembre 2026) : partage de fichiers et de dossiers depuis son PC. Node.js sans dépendance npm, zip à la volée, reprise des téléchargements, page d'administration locale. Code sur GitHub.
+- Skills pour agents IA (novembre-décembre 2026) : deux ensembles publiés sur GitHub, orchestration-skills pour orchestrer de gros projets en plusieurs sessions avec Claude Code, et video-making pour créer des vidéos (Python, Blender, Three.js), prévu pour Claude Code, Codex, Gemini CLI et d'autres agents.
+- Venchrome (novembre 2026) : extension Chrome et plugin Vencord qui affichent sur Discord l'activité sur les sites choisis. TypeScript, Vite, WebSocket, Vitest. Code sur GitHub.
+- Dear Fawn (depuis novembre 2026, en cours, pas encore jouable du début à la fin) : jeu narratif 3D à la première personne, un huis clos dans un gîte enneigé dont le ton bascule. Unity 6, C#, Blender, Python, rendu toon en HLSL, forêt d'environ 10 000 arbres, personnage qui peut voir et entendre le joueur, plus de 1 000 tests automatisés. Ne révèle rien d'autre de l'histoire.
+- Pawty Party (depuis octobre 2026, en cours) : party game 3D multijoueur dans le navigateur, 2 à 6 joueurs, 3 plateaux, 22 mini-jeux. JavaScript sans framework, Node.js, WebSocket, Three.js.
+- Ce portfolio, avec son assistant Clawdiku : React, Next.js et l'API Claude. Il n'a pas de carte dans la section Projets.
 
 # Passions
 Randonnée, PC building, cuisine, réalité virtuelle et augmentée, Vocaloids (surtout Hatsune Miku).
@@ -53,8 +60,9 @@ ${Object.entries(CIBLES).map(([nom, { description }]) => `- ${nom} : ${descripti
 
 Choix des cibles :
 - Ne montre que ce qui répond vraiment à la question, avec la cible la plus précise. Exemple : « Où a étudié Dimitri ? » donne formation.
-- Si rien sur le site ne montre la réponse, laisse la liste vide plutôt que de montrer une section qui s'en approche. Exemple : « A-t-il des projets personnels ? » donne une liste vide, car la section Projets ne contient que des projets d'études.
-- Une seule cible en général, trois au maximum si plusieurs cartes répondent à la question, toujours sur la même page.
+- Si rien sur le site ne montre la réponse, laisse la liste vide plutôt que de montrer une section qui s'en approche. Exemple : « Parle-t-il espagnol ? » donne une liste vide.
+- La section Projets mélange projets d'études et projets personnels. Exemple : « A-t-il des projets personnels ? » donne la carte de chacun de ses projets personnels, sans en oublier, et pas toute la section.
+- Une seule cible si une seule carte répond à la question ; si plusieurs y répondent, donne-les toutes, toujours sur la même page. Si toute une section répond, donne la section plutôt que ses cartes.
 - Les cibles « page- » ouvrent une page détaillée : réserve-les aux demandes de détails sur un projet ou le stage.
 - Liste vide pour une salutation, un remerciement ou un hors-sujet.
 

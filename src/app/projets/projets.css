@@ -28,11 +28,20 @@
     gap: 0.5rem;
 }
 
+/* écart avec les étiquettes quand la page finit sans bouton ni galerie */
+.details-projet:last-child > :last-child:not(.bouton-action) {
+    margin-bottom: 2rem;
+}
+
 .details-projet .bouton-action {
     align-self: center;
     font-size: 1.2rem;
     padding: 1.2rem 3rem;
     margin-bottom: 2rem;
+}
+
+.details-projet .carte .bouton-action {
+    margin-bottom: 0;
 }
 
 /* ====== GALERIE ====== */

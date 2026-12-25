@@ -9,6 +9,40 @@ export default function Projets() {
                 <h2 className="titre-section">Mes Projets</h2>
                 <div className="grille-projets">
 
+                    <Link href="projets/mikutv">
+                        <div className="carte" id="projet-mikutv">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Miku TV</h3>
+                            <p className="periode">Depuis décembre 2026 <span className="badge-en-cours">En cours</span></p>
+                            <p className="description">Débloater ma télé Hisense : fini les bloatwares, les pubs et les
+                                services IA inutiles, place à mes propres programmes.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">C / C++</span>
+                                <span className="etiquette">Linux embarqué</span>
+                                <span className="etiquette">ARM</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/bourinoudownload">
+                        <div className="carte" id="projet-bourinoudownload">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>BourinouDownload</h3>
+                            <p className="periode">Décembre 2026</p>
+                            <p className="description">Partage de fichiers et de dossiers depuis son PC, avec zip à la
+                                volée et reprise des téléchargements.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">Node.js</span>
+                                <span className="etiquette">JavaScript</span>
+                                <span className="etiquette">HTTP</span>
+                            </div>
+                        </div>
+                    </Link>
+
                     <Link href="projets/ndi2026">
                         <div className="carte" id="projet-ndi2026">
                             <div className="indicateur-carte">
@@ -22,6 +56,92 @@ export default function Projets() {
                                 <span className="etiquette">TypeScript</span>
                                 <span className="etiquette">Three.js</span>
                                 <span className="etiquette">Hackathon</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/skills">
+                        <div className="carte" id="projet-skills">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Skills pour agents IA</h3>
+                            <p className="periode">Novembre - Décembre 2026</p>
+                            <p className="description">Deux ensembles de skills pour organiser de gros projets et créer des
+                                vidéos 3D.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">Agents IA</span>
+                                <span className="etiquette">Python</span>
+                                <span className="etiquette">Blender</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/venchrome">
+                        <div className="carte" id="projet-venchrome">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Venchrome</h3>
+                            <p className="periode">Novembre 2026</p>
+                            <p className="description">Extension Chrome qui affiche sur Discord ce qu'on fait sur les sites
+                                de son choix.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">TypeScript</span>
+                                <span className="etiquette">Extension Chrome</span>
+                                <span className="etiquette">WebSocket</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/dearfawn">
+                        <div className="carte" id="projet-dearfawn">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Dear Fawn</h3>
+                            <p className="periode">Depuis novembre 2026 <span className="badge-en-cours">En cours</span></p>
+                            <p className="description">Jeu narratif 3D à la première personne : un huis clos dans un gîte
+                                perdu sous la neige.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">Unity</span>
+                                <span className="etiquette">C#</span>
+                                <span className="etiquette">Blender</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/exige">
+                        <div className="carte" id="projet-exige">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Exige</h3>
+                            <p className="periode">Depuis novembre 2026 <span className="badge-en-cours">En cours</span></p>
+                            <p className="description">Jeu de gestion d'entreprise né en GW-BASIC : à
+                                quatre, nous reprenons son API Symfony.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">PHP</span>
+                                <span className="etiquette">Symfony</span>
+                                <span className="etiquette">MySQL</span>
+                                <span className="etiquette">Docker</span>
+                            </div>
+                        </div>
+                    </Link>
+
+                    <Link href="projets/pawtyparty">
+                        <div className="carte" id="projet-pawtyparty">
+                            <div className="indicateur-carte">
+                                <FaExternalLinkAlt />
+                            </div>
+                            <h3>Pawty Party</h3>
+                            <p className="periode">Depuis octobre 2026 <span className="badge-en-cours">En cours</span></p>
+                            <p className="description">Party game 3D multijoueur dans le navigateur : 3 plateaux et
+                                22 mini-jeux, de 2 à 6 joueurs.</p>
+                            <div className="etiquettes">
+                                <span className="etiquette">JavaScript</span>
+                                <span className="etiquette">Node.js</span>
+                                <span className="etiquette">Three.js</span>
                             </div>
                         </div>
                     </Link>
