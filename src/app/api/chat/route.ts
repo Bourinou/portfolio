@@ -7,13 +7,14 @@ export const maxDuration = 60;
 
 const TAILLE_MAX_REQUETE = 30_000;
 const LONGUEUR_MAX_REPONSE = 1_500;
+const ORDRE = Object.keys(CIBLES);
 
 const FORMAT = {
   type: "json_schema" as const,
   schema: {
     type: "object",
     properties: {
-      cibles: { type: "array", items: { type: "string", enum: Object.keys(CIBLES) } },
+      cibles: { type: "array", items: { type: "string", enum: ORDRE } },
       reponse: { type: "string" },
     },
     required: ["cibles", "reponse"],
@@ -51,8 +52,9 @@ function lireReponse(json: string) {
   const connues = [...new Set(cibles)].filter((cible) => Object.hasOwn(CIBLES, cible));
   return {
     reponse: reponse.trim().slice(0, LONGUEUR_MAX_REPONSE),
-    // on ne peut montrer qu'une page à la fois
-    cibles: connues.filter((cible) => CIBLES[cible].page === CIBLES[connues[0]].page).slice(0, 3),
+    // on ne peut montrer qu'une page à la fois, dans l'ordre du site
+    cibles: connues.filter((cible) => CIBLES[cible].page === CIBLES[connues[0]].page)
+      .sort((a, b) => ORDRE.indexOf(a) - ORDRE.indexOf(b)),
   };
 }
 

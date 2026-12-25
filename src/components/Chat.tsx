@@ -44,12 +44,14 @@ export default function Chat() {
     if (elements.length === 0) return;
 
     const premier = elements[0];
-    const tropHaut = premier.offsetHeight > window.innerHeight * 0.7;
+    const bas = Math.max(...elements.map((element) => element.getBoundingClientRect().bottom));
+    const tropHaut = bas - premier.getBoundingClientRect().top > window.innerHeight * 0.5;
     premier.scrollIntoView({ behavior: "smooth", block: tropHaut ? "start" : "center" });
     elements.forEach((element) => element.classList.add("surligne"));
 
     const effacer = () => elements.forEach((element) => element.classList.remove("surligne"));
-    const minuteur = setTimeout(effacer, DUREE_SURLIGNAGE);
+    // plus il y a de cartes, plus le visiteur a de temps pour les parcourir
+    const minuteur = setTimeout(effacer, Math.max(DUREE_SURLIGNAGE, elements.length * 2000));
     return () => {
       clearTimeout(minuteur);
       effacer();

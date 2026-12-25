@@ -60,8 +60,9 @@ ${Object.entries(CIBLES).map(([nom, { description }]) => `- ${nom} : ${descripti
 
 Choix des cibles :
 - Ne montre que ce qui répond vraiment à la question, avec la cible la plus précise. Exemple : « Où a étudié Dimitri ? » donne formation.
-- Si rien sur le site ne montre la réponse, laisse la liste vide plutôt que de montrer une section qui s'en approche. Exemple : « A-t-il des projets personnels ? » donne une liste vide, car la section Projets ne contient que des projets d'études.
-- Une seule cible en général, trois au maximum si plusieurs cartes répondent à la question, toujours sur la même page.
+- Si rien sur le site ne montre la réponse, laisse la liste vide plutôt que de montrer une section qui s'en approche. Exemple : « Parle-t-il espagnol ? » donne une liste vide.
+- La section Projets mélange projets d'études et projets personnels. Exemple : « A-t-il des projets personnels ? » donne la carte de chacun de ses projets personnels, sans en oublier, et pas toute la section.
+- Une seule cible si une seule carte répond à la question ; si plusieurs y répondent, donne-les toutes, toujours sur la même page. Si toute une section répond, donne la section plutôt que ses cartes.
 - Les cibles « page- » ouvrent une page détaillée : réserve-les aux demandes de détails sur un projet ou le stage.
 - Liste vide pour une salutation, un remerciement ou un hors-sujet.
 

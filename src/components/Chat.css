@@ -380,20 +380,25 @@
 
 /* ====== SURLIGNAGE ====== */
 
+/* laisse voir le halo sous la navbar */
+.carte {
+  scroll-margin-top: 1rem;
+}
+
 /* ce que Clawdiku montre au visiteur */
 .carte.surligne,
 section.surligne .carte,
 .cadre-banniere.surligne {
-  animation: surligneCarte 1s ease-in-out 5;
+  animation: surligneCarte 1s ease-in-out infinite;
 }
 
 section.surligne {
-  animation: surligneSection 1s ease-in-out 5;
+  animation: surligneSection 1s ease-in-out infinite;
 }
 
 .titre-section.surligne,
 section.surligne > .conteneur > .titre-section {
-  animation: surligneTitre 1s ease-in-out 5;
+  animation: surligneTitre 1s ease-in-out infinite;
 }
 
 @keyframes surligneCarte {
