@@ -39,7 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
- 
-GEMINI.md 
-init-workflow.bat 
-.agent-map.json
+
+# recréé par next dev
+AGENTS.md
