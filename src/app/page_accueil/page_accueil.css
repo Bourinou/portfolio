@@ -1,7 +1,6 @@
 /* ====== BANNIÈRE DE L'ACCUEIL ====== */
 
 .bienvenue-banniere {
-  font-family: var(--police-vt);
   font-size: 1.6rem;
   color: var(--rose-clair);
   margin-bottom: 0.8rem;
@@ -59,7 +58,6 @@
   border-radius: 10px;
   box-shadow: 2px 2px 0 var(--rose-primaire);
   color: var(--texte-sombre);
-  font-family: var(--police-pixel);
   font-size: 0.7rem;
   line-height: 1.8;
   white-space: nowrap;
@@ -170,7 +168,6 @@
 }
 
 .date-chronologie {
-  font-family: var(--police-vt);
   color: var(--rose-clair);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -183,10 +180,6 @@
 }
 
 /* ====== EXPÉRIENCE ====== */
-
-.experience-carte-clickable {
-  cursor: var(--curseur-lien);
-}
 
 /* ====== PROJETS GRILLE ====== */
 
@@ -213,6 +206,7 @@
 
 .description {
   color: var(--texte-clair);
+  margin-bottom: 1rem;
 }
 
 .indicateur-carte {
@@ -237,10 +231,6 @@
 .carte:hover .indicateur-carte {
   opacity: 1;
   transform: translateY(0) rotate(0);
-}
-
-.indicateur-carte i {
-  font-size: 1.2rem;
 }
 
 /* ====== PASSIONS ====== */
@@ -298,18 +288,12 @@
 
 .details-contact h4 {
   margin-bottom: 0.5rem;
-  font-family: var(--police-vt);
   font-size: 1.4rem;
   font-weight: 400;
   color: var(--texte-sombre);
 }
 
-.details-contact a {
-  color: var(--texte-sombre);
-}
-
 .details-contact .bouton-action {
-  color: var(--texte-sombre);
   background: rgba(85, 205, 252, 0.1);
 }
 
@@ -336,10 +320,5 @@
   .grille-projets,
   .grille-passions {
     grid-template-columns: 1fr;
-  }
-
-  .actions-banniere {
-    flex-direction: column;
-    align-items: center;
   }
 }

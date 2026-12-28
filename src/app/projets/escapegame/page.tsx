@@ -11,7 +11,7 @@ export default function EscapeGame() {
   return (
     <section className="projet">
       <h2 className="titre-section">Site Web Escape Game</h2>
-      <p className="periode">2024</p>
+      <p className="periode">2024 (Semestre 1) · Projet d'études</p>
       <div className="contenu-a-propos">
         <div className="details-projet">
           <div className="carte">

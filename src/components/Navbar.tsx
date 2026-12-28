@@ -1,12 +1,19 @@
 'use client';
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const pathname = usePathname();
+
+  const suivreLien = (e: MouseEvent<HTMLAnchorElement>) => {
+    setIsMenuOpen(false);
+    // Next.js ne défile pas quand l'adresse contient déjà cette ancre
+    const { href, hash } = e.currentTarget;
+    if (href === window.location.href) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+  };
 
   // marque le lien de la section affichée
   useEffect(() => {
@@ -31,24 +38,23 @@ export default function Navbar() {
     <>
       <nav className="barre-navigation">
         <div className="conteneur-nav">
-          <Link href="/#accueil" onClick={() => setIsMenuOpen(false)}>
+          <Link href="/#accueil" onClick={suivreLien}>
             <span className="logo-nav">Bourinou</span>
           </Link>
 
           <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-            <li><Link href="/#accueil" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Accueil</Link></li>
-            <li><Link href="/#a-propos" className="lien-nav" onClick={() => setIsMenuOpen(false)}>À propos</Link></li>
-            <li><Link href="/#compétences" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Compétences</Link></li>
-            <li><Link href="/#formation" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Formation</Link></li>
-            <li><Link href="/#experience" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Expérience</Link></li>
-            <li><Link href="/#projets" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Projets</Link></li>
-            <li><Link href="/#passions" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Passions</Link></li>
-            <li><Link href="/#contacts" className="lien-nav" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
+            <li><Link href="/#accueil" className="lien-nav" onClick={suivreLien}>Accueil</Link></li>
+            <li><Link href="/#a-propos" className="lien-nav" onClick={suivreLien}>À propos</Link></li>
+            <li><Link href="/#compétences" className="lien-nav" onClick={suivreLien}>Compétences</Link></li>
+            <li><Link href="/#formation" className="lien-nav" onClick={suivreLien}>Formation</Link></li>
+            <li><Link href="/#experience" className="lien-nav" onClick={suivreLien}>Expérience</Link></li>
+            <li><Link href="/#projets" className="lien-nav" onClick={suivreLien}>Projets</Link></li>
+            <li><Link href="/#passions" className="lien-nav" onClick={suivreLien}>Passions</Link></li>
+            <li><Link href="/#contacts" className="lien-nav" onClick={suivreLien}>Contact</Link></li>
           </ul>
 
           <div
             className={`hamburger ${isMenuOpen ? 'active' : ''}`}
-            id="hamburger"
             onClick={toggleMenu}
           >
             <span className="bar"></span>

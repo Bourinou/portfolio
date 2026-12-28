@@ -5,7 +5,6 @@
   --fond-carte: #FCEFF3;
   --texte-sombre: #2D3748;
   --texte-clair: #4A5568;
-  --texte-estompe: #718096;
   --ombre-legere: 4px 4px 0 var(--cyan-primaire);
   --ombre-moyenne: 5px 5px 0 var(--rose-primaire);
   --ombre-lourde: 7px 7px 0 var(--rose-primaire);
@@ -19,8 +18,6 @@
   --fond-sombre: #EDC8D3;
   --bordure: #E9BFCC;
   --hauteur-nav: 3.7rem;
-  --police-pixel: inherit;
-  --police-vt: inherit;
 
   /* curseurs Miku 32px (pack "Miku Hatsune" de NaLexnu sur rw-designer.com) ;
      au-delà de 32px, les navigateurs les remplacent près des bords de la fenêtre */
@@ -39,7 +36,6 @@ html {
   color-scheme: light;
   scrollbar-color: var(--cyan-primaire) var(--fond-page);
   scroll-behavior: smooth;
-  font-family: var(--police-primaire);
   line-height: 1.6;
 }
 
@@ -55,7 +51,7 @@ body>*:not(.barre-navigation) {
   opacity: 0;
 }
 
-body.apparition>*:not(.barre-navigation) {
+body.charge>*:not(.barre-navigation) {
   opacity: 1;
 }
 
@@ -145,7 +141,6 @@ section {
 }
 
 .titre-section {
-  font-family: var(--police-pixel);
   font-size: 1.6rem;
   font-weight: 800;
   text-align: center;
@@ -177,7 +172,6 @@ section {
 }
 
 .logo-nav {
-  font-family: var(--police-pixel);
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--texte-sombre);
@@ -191,7 +185,6 @@ section {
 }
 
 .lien-nav {
-  font-family: var(--police-vt);
   font-size: 1rem;
   font-weight: 500;
   color: var(--texte-sombre);
@@ -284,7 +277,6 @@ section {
 }
 
 .nom-banniere {
-  font-family: var(--police-pixel);
   font-size: 3.2rem;
   font-weight: 800;
   line-height: 1.3;
@@ -299,7 +291,6 @@ section {
 }
 
 .age-banniere {
-  font-family: var(--police-vt);
   font-size: 1.6rem;
   color: var(--rose-clair);
   margin-bottom: 0.3rem;
@@ -437,14 +428,12 @@ section {
   border: 1px solid var(--cyan-primaire);
   padding: 0 0.6rem;
   border-radius: 4px;
-  font-family: var(--police-vt);
   font-size: 1.2rem;
 }
 
 /* ====== PÉRIODE ====== */
 
 .periode {
-  font-family: var(--police-vt);
   font-size: 1.4rem;
   color: var(--rose-clair);
   margin-bottom: 1rem;
@@ -492,7 +481,6 @@ section {
 /* badge façon bouton 88x31 des années 2000 */
 .badge-techno {
   padding: 0.1rem 0.8rem;
-  font-family: var(--police-vt);
   font-size: 1.2rem;
   color: var(--texte-sombre);
   background: var(--cyan-primaire);

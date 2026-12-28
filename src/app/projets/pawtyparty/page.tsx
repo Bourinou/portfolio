@@ -10,7 +10,7 @@ export default function PawtyParty() {
     return (
         <section className="projet">
             <h2 className="titre-section">Pawty Party</h2>
-            <p className="periode">Depuis octobre 2026 <span className="badge-en-cours">En cours</span></p>
+            <p className="periode">Depuis octobre 2026 · Projet personnel <span className="badge-en-cours">En cours</span></p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">
@@ -40,6 +40,20 @@ export default function PawtyParty() {
                         </p>
                     </div>
 
+                    <div className="carte">
+                        <h3>Compétences développées</h3>
+                        <p className="description-a-propos">
+                            Compétences du BUT Informatique, parcours A, niveau 3 (3ᵉ année) :
+                            C1 « Réaliser un développement d'application » et C2 « Optimiser
+                            des applications ».
+                        </p>
+                        <ul className="liste-projets">
+                            <li><strong>C1, AC 1 : choisir et implémenter les architectures adaptées.</strong> Le serveur calcule la partie et chaque navigateur l'affiche, ce qui limite la triche et garde tous les joueurs synchronisés.</li>
+                            <li><strong>C2, AC 2 : profiler, analyser et justifier le comportement d'un code existant.</strong> Mon banc de mesure suit le serveur, l'affichage et le réseau, et compare chaque version à la précédente.</li>
+                            <li><strong>C2, AC 3 : choisir et utiliser des bibliothèques dédiées au domaine d'application.</strong> Three.js pour la 3D et les WebSockets pour le temps réel.</li>
+                        </ul>
+                    </div>
+
                     <ul className="liste-projets">
                         <li>3 plateaux, 22 mini-jeux et 12 personnages</li>
                         <li>Clavier, manette et tactile, en français et en anglais</li>
@@ -51,10 +65,10 @@ export default function PawtyParty() {
                     <div className="item-galerie">
                         <Image
                             alt="Menu de Pawty Party avec la sélection des personnages"
-                            loading="lazy"
-                            src="/images/pawtyparty_menu.webp"
-                            width={1600}
-                            height={900}
+                            src="/images/pawtyparty_menu_mini.webp"
+                            data-grande="/images/pawtyparty_menu.webp"
+                            width={1120}
+                            height={630}
                             style={{ height: '210px', width: 'auto' }}
                         />
                         <div className="legende-galerie">Choix du personnage</div>
@@ -62,10 +76,10 @@ export default function PawtyParty() {
                     <div className="item-galerie">
                         <Image
                             alt="Plateau Île Kawaii pendant une partie"
-                            loading="lazy"
-                            src="/images/pawtyparty_ile_kawaii.webp"
-                            width={1600}
-                            height={900}
+                            src="/images/pawtyparty_ile_kawaii_mini.webp"
+                            data-grande="/images/pawtyparty_ile_kawaii.webp"
+                            width={1120}
+                            height={630}
                             style={{ height: '210px', width: 'auto' }}
                         />
                         <div className="legende-galerie">Île Kawaii</div>
@@ -73,10 +87,10 @@ export default function PawtyParty() {
                     <div className="item-galerie">
                         <Image
                             alt="Plateau Royaume des Nuages pendant une partie"
-                            loading="lazy"
-                            src="/images/pawtyparty_nuages.webp"
-                            width={1600}
-                            height={900}
+                            src="/images/pawtyparty_nuages_mini.webp"
+                            data-grande="/images/pawtyparty_nuages.webp"
+                            width={1120}
+                            height={630}
                             style={{ height: '210px', width: 'auto' }}
                         />
                         <div className="legende-galerie">Royaume des Nuages</div>
@@ -84,10 +98,10 @@ export default function PawtyParty() {
                     <div className="item-galerie">
                         <Image
                             alt="Plateau Métropaw pendant une partie"
-                            loading="lazy"
-                            src="/images/pawtyparty_metropaw.webp"
-                            width={1600}
-                            height={900}
+                            src="/images/pawtyparty_metropaw_mini.webp"
+                            data-grande="/images/pawtyparty_metropaw.webp"
+                            width={1120}
+                            height={630}
                             style={{ height: '210px', width: 'auto' }}
                         />
                         <div className="legende-galerie">Métropaw</div>

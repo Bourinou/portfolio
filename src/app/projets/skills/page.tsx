@@ -10,7 +10,7 @@ export default function Skills() {
     return (
         <section className="projet">
             <h2 className="titre-section">Skills pour agents IA</h2>
-            <p className="periode">Novembre - Décembre 2026</p>
+            <p className="periode">Novembre - Décembre 2026 · Projet personnel</p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">
@@ -41,6 +41,19 @@ export default function Skills() {
                             l'image. Prévu pour Claude Code, Codex, Gemini CLI et d'autres agents.
                         </p>
                         <a className="bouton-action" href="https://github.com/Bourinou/video-making" target="_blank">Voir le code <FaExternalLinkAlt /></a>
+                    </div>
+
+                    <div className="carte">
+                        <h3>Compétences développées</h3>
+                        <p className="description-a-propos">
+                            Compétences du BUT Informatique, parcours A, niveau 3 (3ᵉ année) :
+                            C2 « Optimiser des applications » et C6 « Collaborer au sein d'une
+                            équipe informatique ».
+                        </p>
+                        <ul className="liste-projets">
+                            <li><strong>C2, AC 3 : choisir et utiliser des bibliothèques dédiées au domaine d'application.</strong> Blender et Three.js génèrent les images des vidéos, et des contrôles automatiques vérifient le résultat.</li>
+                            <li><strong>C6, AC 4 : accompagner le management de projet informatique.</strong> La méthode découpe un projet en plans, avec leurs dépendances, un critère de fin et un suivi de l'avancement.</li>
+                        </ul>
                     </div>
                 </div>
             </div>

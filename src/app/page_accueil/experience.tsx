@@ -1,9 +1,7 @@
-'use client';
 import Link from "next/link";
 import { FaExternalLinkAlt } from "react-icons/fa";
 
 interface Experience {
-  id: number;
   href: string;
   title: string;
   entreprise: string;
@@ -14,7 +12,6 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    id: 1,
     href: "experiences/actia-railway",
     title: "Stage — Développeur Web / R&D",
     entreprise: "Actia Railway (unité APS, Vendargues)",
@@ -32,10 +29,10 @@ export default function Experience() {
         <h2 className="titre-section">Expérience</h2>
         <div className="chronologie-experience">
           {experiences.map((exp) => (
-            <div key={exp.id} className="item-chronologie">
+            <div key={exp.href} className="item-chronologie">
               <div className="date-chronologie">{exp.period}</div>
               <Link href={exp.href}>
-                <div className="carte experience-carte-clickable">
+                <div className="carte">
                   <div className="indicateur-carte">
                     <FaExternalLinkAlt />
                   </div>

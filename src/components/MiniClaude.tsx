@@ -72,9 +72,9 @@ const couette = <>
   <g className="couette-pointe">{traces(COUETTE.slice(19), 19)}</g>
 </>;
 
-export default function MiniClaude({ className = "" }: { className?: string }) {
+export default function MiniClaude() {
   return (
-    <svg className={`mini-claude ${className}`} viewBox="2 0 52 27" shapeRendering="crispEdges" aria-hidden="true">
+    <svg className="mini-claude" viewBox="2 0 52 27" shapeRendering="crispEdges" aria-hidden="true">
       <g transform="translate(2 0)" className="couette">{couette}</g>
       <g transform="translate(54 0) scale(-1 1)" className="couette droite">{couette}</g>
       {/* corps, bras et pattes : les proportions du vrai Clawd */}

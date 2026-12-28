@@ -12,7 +12,7 @@ export default function NotFound() {
     <section className="banniere">
       <div className="conteneur-banniere">
         <div>
-          <Image src="/miku/miku-poireaux.gif" alt="" width={498} height={498} unoptimized className="gif-404" />
+          <Image src="/miku/miku-poireaux.gif" alt="" width={498} height={498} className="gif-404" />
           <h1 className="nom-banniere">404</h1>
           <div className="details-banniere">
             <p className="sous-titre-banniere">Page non trouvée.</p>

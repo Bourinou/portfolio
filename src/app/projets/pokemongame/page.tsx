@@ -12,7 +12,7 @@ export default function PokemonGame() {
   return (
     <section className="projet">
       <h2 className="titre-section">Jeu de Cartes Pokémon</h2>
-      <p className="periode">2024</p>
+      <p className="periode">2025 (Semestre 2) · Projet d'études</p>
       <div className="contenu-a-propos">
         <div className="details-projet">
           <div className="carte">
@@ -47,7 +47,6 @@ export default function PokemonGame() {
           <div className="item-galerie">
             <Image
               alt="Interface de connexion du jeu Pokémon"
-              loading="lazy"
               src="/images/pokemon_accueil.jpg"
               width={600}
               height={400}
@@ -57,8 +56,7 @@ export default function PokemonGame() {
           <div className="item-galerie">
             <Image
               alt="Plateau de jeu Pokémon en combat"
-              loading="lazy"
-              src="/images/pokemon_plateau.png"
+              src="/images/pokemon_plateau.webp"
               width={600}
               height={400}
             />

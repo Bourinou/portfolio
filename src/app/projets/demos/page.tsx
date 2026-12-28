@@ -10,7 +10,7 @@ export default function Demos() {
     return (
         <section className="projet">
             <h2 className="titre-section">Site de Vote en Ligne (Demos)</h2>
-            <p className="periode">2024-2025 (Semestre 3)</p>
+            <p className="periode">2025-2026 (Semestre 3) · Projet d'études</p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">
@@ -46,8 +46,7 @@ export default function Demos() {
                     <div className="item-galerie">
                         <Image
                             alt="Page d'accueil de Demos (non connecté)"
-                            loading="lazy"
-                            src="/images/demos_welcome_page.png"
+                            src="/images/demos_welcome_page.webp"
                             width={600}
                             height={400}
                             style={{ height: '220px', width: 'auto' }}
@@ -57,8 +56,7 @@ export default function Demos() {
                     <div className="item-galerie">
                         <Image
                             alt="Tableau de bord de l'administrateur"
-                            loading="lazy"
-                            src="/images/demos_welcome_page_admin.png"
+                            src="/images/demos_welcome_page_admin.webp"
                             width={600}
                             height={400}
                             style={{ height: '220px', width: 'auto' }}
@@ -68,8 +66,7 @@ export default function Demos() {
                     <div className="item-galerie">
                         <Image
                             alt="Consultation des questions de vote"
-                            loading="lazy"
-                            src="/images/demos_questions.png"
+                            src="/images/demos_questions.webp"
                             width={600}
                             height={400}
                             style={{ height: '220px', width: 'auto' }}
@@ -79,8 +76,7 @@ export default function Demos() {
                     <div className="item-galerie">
                         <Image
                             alt="Formulaire de création de question"
-                            loading="lazy"
-                            src="/images/demos_creation_questions.png"
+                            src="/images/demos_creation_questions.webp"
                             width={600}
                             height={400}
                             style={{ height: '220px', width: 'auto' }}

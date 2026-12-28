@@ -75,6 +75,19 @@ export default function ActiaRailway() {
                     </div>
 
                     <div className="carte">
+                        <h3>Compétences développées</h3>
+                        <p className="description-a-propos">
+                            Compétences du BUT Informatique, parcours A, niveau 2 (2ᵉ année).
+                        </p>
+                        <ul className="liste-projets">
+                            <li><strong>C1, AC 3 : adopter de bonnes pratiques de conception et de programmation.</strong> Dans Vigiter UI, l&apos;affichage est séparé de la logique métier, avec des services dédiés au XML et aux API.</li>
+                            <li><strong>C2, AC 1 : choisir des structures de données complexes adaptées au problème.</strong> Une file circulaire en mémoire garde les derniers segments vidéo à envoyer au navigateur.</li>
+                            <li><strong>C3, AC 1 : concevoir et développer des applications communicantes.</strong> Mon serveur C++ transmet les flux des caméras au navigateur, et j&apos;ai comparé trois protocoles sur le même banc de test.</li>
+                            <li><strong>C6, AC 2 : appliquer une démarche pour intégrer une équipe informatique.</strong> J&apos;ai travaillé dans l&apos;équipe R&amp;D en méthode agile, avec un suivi régulier de mon maître de stage.</li>
+                        </ul>
+                    </div>
+
+                    <div className="carte">
                         <h3>Ce que j&apos;en retiens</h3>
                         <p className="description-a-propos">
                             Repartir d&apos;une page blanche m&apos;a appris à structurer mon code et à assumer des choix
@@ -83,7 +96,7 @@ export default function ActiaRailway() {
                         </p>
                     </div>
 
-                    <div style={{ marginTop: "2rem", marginBottom: "3rem" }}>
+                    <div style={{ marginTop: "2rem", marginBottom: "1rem" }}>
                         <Link className="bouton-secondaire" href="/#experience">
                             <FaArrowLeft style={{ marginRight: "8px" }} /> Retour à l&apos;expérience
                         </Link>

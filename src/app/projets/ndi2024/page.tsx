@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function Ndi2024() {
     return (
         <section className="projet">
-            <h2 className="titre-section">Nuit de l'Info 2024 <span className="mis-en-avant-badge">⭐</span></h2>
-            <p className="periode">5-6 Décembre 2024</p>
+            <h2 className="titre-section">Nuit de l'Info 2024</h2>
+            <p className="periode">5-6 Décembre 2024 · Projet d'études</p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">

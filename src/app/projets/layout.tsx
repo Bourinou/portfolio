@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./projets.css";
 
 export default function ProjetsLayout({
@@ -9,13 +9,20 @@ export default function ProjetsLayout({
 }>) {
     const [activeImg, setActiveImg] = useState<{ src: string; alt: string } | null>(null);
 
+    useEffect(() => {
+        const fermer = (e: KeyboardEvent) => e.key === 'Escape' && setActiveImg(null);
+        window.addEventListener('keydown', fermer);
+        return () => window.removeEventListener('keydown', fermer);
+    }, []);
+
     const handleImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
         const target = e.target as HTMLElement;
         if (target.tagName === 'IMG' && target.closest('.item-galerie')) {
             const img = target as HTMLImageElement;
             setActiveImg({
-                src: img.src || img.getAttribute('src') || '',
-                alt: img.alt || ''
+                // data-grande : version pleine taille, quand la galerie affiche une miniature
+                src: img.dataset.grande || img.src,
+                alt: img.alt
             });
         }
     };

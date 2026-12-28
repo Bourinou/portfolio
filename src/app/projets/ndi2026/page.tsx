@@ -10,7 +10,7 @@ export default function Ndi2026() {
     return (
         <section className="projet">
             <h2 className="titre-section">Nuit de l'Info 2026</h2>
-            <p className="periode">3-4 Décembre 2026</p>
+            <p className="periode">3-4 Décembre 2026 · Projet d'études</p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">
@@ -40,12 +40,36 @@ export default function Ndi2026() {
                         </p>
                     </div>
 
+                    <div className="carte">
+                        <h3>Mon rôle</h3>
+                        <p className="description-a-propos">
+                            Dans notre équipe de cinq, j'ai coordonné le travail, découpé en
+                            petits plans confiés à des agents IA, décidé de la direction
+                            visuelle et hébergé le site sur mon compte étudiant.
+                        </p>
+                    </div>
+
+                    <div className="carte">
+                        <h3>Compétences développées</h3>
+                        <p className="description-a-propos">
+                            Compétences du BUT Informatique, parcours A, niveau 3 (3ᵉ année) :
+                            C1 « Réaliser un développement d'application », C2 « Optimiser des
+                            applications » et C6 « Collaborer au sein d'une équipe
+                            informatique ».
+                        </p>
+                        <ul className="liste-projets">
+                            <li><strong>C1, AC 3 : intégrer des solutions dans un environnement de production.</strong> Le site est déployé par une commande sur le serveur de l'IUT, puis vérifié par des tests lancés sur le site en ligne.</li>
+                            <li><strong>C2, AC 3 : choisir et utiliser des bibliothèques dédiées au domaine d'application.</strong> Three.js affiche le cockpit et le désert en 3D, avec une version classique si la 3D ne marche pas.</li>
+                            <li><strong>C6, AC 4 : accompagner le management de projet informatique.</strong> Jusqu'à quatre plans avançaient en parallèle, mais une seule fusion se faisait à la fois pour garder un site stable.</li>
+                        </ul>
+                    </div>
+
                     <ul className="liste-projets">
                         <li>Application web en TypeScript (Vite, Three.js)</li>
                         <li>5 défis de partenaires relevés</li>
                         <li>Collaboration avec GitHub (pull requests, intégration continue)</li>
                     </ul>
-                    <a className="bouton-action" href="https://bourinou.github.io/NDI2026-Clawdies/" target="_blank">Voir le site <FaExternalLinkAlt /></a>
+                    <a className="bouton-action" href="https://webinfo.iutmontp.univ-montp2.fr/~paped/NuitInfo/" target="_blank">Voir le site <FaExternalLinkAlt /></a>
                 </div>
             </div>
             <div className="etiquettes">

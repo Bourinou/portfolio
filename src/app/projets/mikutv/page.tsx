@@ -10,7 +10,7 @@ export default function MikuTv() {
     return (
         <section className="projet">
             <h2 className="titre-section">Miku TV</h2>
-            <p className="periode">Depuis décembre 2026 <span className="badge-en-cours">En cours</span></p>
+            <p className="periode">Depuis décembre 2026 · Projet personnel <span className="badge-en-cours">En cours</span></p>
             <div className="contenu-a-propos">
                 <div className="details-projet">
                     <div className="carte">
@@ -50,6 +50,19 @@ export default function MikuTv() {
                         </p>
                     </div>
 
+                    <div className="carte">
+                        <h3>Compétences développées</h3>
+                        <p className="description-a-propos">
+                            Compétences du BUT Informatique, parcours A, niveau 3 (3ᵉ année) :
+                            C1 « Réaliser un développement d'application » et C2 « Optimiser
+                            des applications ».
+                        </p>
+                        <ul className="liste-projets">
+                            <li><strong>C1, AC 3 : intégrer des solutions dans un environnement de production.</strong> Mes programmes tournent sur une vraie télé, avec une version de secours au démarrage et une commande pour revenir en arrière.</li>
+                            <li><strong>C2, AC 2 : profiler, analyser et justifier le comportement d'un code existant.</strong> J'ai comparé le démarrage avec celui du fabricant sur cinq redémarrages : l'image arrive 4,6 s plus tôt.</li>
+                        </ul>
+                    </div>
+
                     <ul className="liste-projets">
                         <li>Bloatwares, pubs et services IA du fabricant désactivés</li>
                         <li>Image du PC affichée 11,5 s après le démarrage de Linux, contre 16,1 s avec le programme du fabricant</li>
@@ -62,7 +75,6 @@ export default function MikuTv() {
                     <div className="item-galerie">
                         <Image
                             alt="Écran d'accueil de Miku TV : horloge, entrées HDMI, YouTube, réglages et barre de volume"
-                            loading="lazy"
                             src="/images/mikutv_accueil.webp"
                             width={1920}
                             height={1080}
